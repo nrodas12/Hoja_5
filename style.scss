@@ -1,0 +1,148 @@
+// style.scss
+// ----------------------------------------------
+// Objetivo: estilos básicos y limpios para HT5-2.html
+// Incluye: variables, anidación (header), mixins (enlaces, botón)
+// ----------------------------------------------
+
+// ===== Variables =====
+$color-primary: #2a7ae4;
+$color-text: #333333;
+$color-muted: #666666;
+$color-bg: #ffffff;
+$color-header: #f5f7fa;
+$color-footer: #f5f5f5;
+$radius: 8px;
+
+$font-size-base: 16px;
+$font-size-h1: 1.75rem;
+$font-size-h2: 1.25rem;
+$font-size-small: .9rem;
+
+$space-1: .5rem;
+$space-2: 1rem;
+$space-3: 1.5rem;
+$space-4: 2rem;
+
+// ===== Mixins =====
+@mixin nav-link {
+  text-decoration: none;
+  color: $color-text;
+  padding: .4rem .6rem;
+  border-radius: $radius;
+
+  &:hover {
+    background-color: #eaeff7;
+    color: $color-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+// Botón con parámetros: color de fondo y tamaño
+$btn-sizes: (
+  sm: (py: .35rem, px: .7rem, fs: .9rem),
+  md: (py: .5rem,  px: 1rem, fs: 1rem),
+  lg: (py: .7rem,  px: 1.2rem, fs: 1.05rem)
+);
+
+@mixin button($bg, $size) {
+  $conf: map-get($btn-sizes, $size);
+  $py: map-get($conf, py);
+  $px: map-get($conf, px);
+  $fs: map-get($conf, fs);
+
+  display: inline-block;
+  background-color: $bg;
+  color: #fff;
+  font-weight: 600;
+  font-size: $fs;
+  padding: $py $px;
+  border: none;
+  border-radius: $radius;
+  cursor: pointer;
+
+  &:hover { opacity: .95; }
+  &:active { opacity: .9; }
+  &:focus-visible { outline: 2px solid $bg; outline-offset: 2px; }
+}
+
+// ===== Base =====
+* { box-sizing: border-box; }
+html { font-size: $font-size-base; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: $color-text;
+  background-color: $color-bg;
+}
+
+// ===== Header (anidación) =====
+.header {
+  background-color: $color-header;
+  padding: $space-2 $space-4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  border-bottom: 1px solid #e6e6e6;
+
+  &__title {
+    font-size: $font-size-h1;
+    margin: 0;
+  }
+
+  &__nav {
+    &-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: .25rem;
+    }
+
+    &-item {
+      a { @include nav-link; }
+    }
+  }
+}
+
+// ===== Contenido =====
+.content {
+  max-width: 900px;
+  margin: $space-4 auto;
+  padding: 0 $space-4;
+
+  &__title {
+    font-size: $font-size-h2;
+    margin: 0 0 $space-1 0;
+    color: $color-primary;
+  }
+
+  &__text {
+    margin: 0 0 $space-3 0;
+    color: $color-muted;
+    line-height: 1.6;
+  }
+
+  &__button {
+    @include button($color-primary, md);
+  }
+}
+
+// ===== Footer =====
+.footer {
+  background-color: $color-footer;
+  border-top: 1px solid #e6e6e6;
+  padding: $space-2 $space-4;
+  margin-top: $space-4;
+
+  &__text {
+    margin: 0;
+    font-size: $font-size-small;
+    color: $color-muted;
+    text-align: center;
+  }
+}
